@@ -6,5 +6,4 @@ def main():
     print("Output:", emoji.emojize(input_text, language="alias"))
 
 
-if __name__ == "__main__":
-    main()
+main()
