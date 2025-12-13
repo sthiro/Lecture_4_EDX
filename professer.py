@@ -16,8 +16,11 @@
 # level 3 : 145, 134, 530
 
 # Score is out of 10
-# hearts is 3
-# heart reset for each question and decreases by one for each incorrect question
+# number of lifes is 3
+# life reset for each question and decreases by one for each incorrect question
+
+
+#
 
 import random
 
@@ -25,7 +28,10 @@ def main():
 
     level = get_level() #returns string value either 1 ,2 or 3
 
-    generate_question(level) 
+    Q_a_dict = generate_question(level) #Contains 10 q and a
+
+    for question in Q_a_dict.keys():
+        print(f"{question} = {Q_a_dict[question]}")
 
     print(f"level {level}")
 
@@ -72,8 +78,8 @@ def generate_question(level): # generate 10 questions and answer , in dict forma
         question, answer = question_str(level) # Assigns returned value
         question_dict[question] = answer
     
-    return question_dict
-    # TODO have to make 10 question and answer in dict
+    return question_dict 
+    # Returns dict where keys are str(Question) and int(answer)
 
 if __name__ == "__main__":
     main()
