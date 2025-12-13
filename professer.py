@@ -12,7 +12,7 @@
 
 # Generating random value Example:
 # level 1 : 1 , 4, 5
-# level 2 : 10, 43, 54
+# level 2 : 10, 43, 54 
 # level 3 : 145, 134, 530
 
 # Score is out of 10
@@ -23,9 +23,9 @@ import random
 
 def main():
 
-    level = get_level()
-    
-    generate_question(level)
+    level = get_level() #returns string value either 1 ,2 or 3
+
+    generate_question(level) 
 
     print(f"level {level}")
 
@@ -40,15 +40,35 @@ def get_level():
 
 def generate_integer(level):
 
-    rand_val = random.randint(0, level) #generate between 0, level inclusively
+    match level:
+        case 1:
+            rand_val = random.randint(0, 9) #generate between 0, level inclusively
+
+        case 2:
+            rand_val = random.randint(10, 99) #generate between 0, level inclusively
+
+        case 3:
+            rand_val = random.randint(100, 999)
+
     return rand_val
 
 
-def question_str(): #Gives in format "x + y"
- ...
 
-def generate_question(): # generate 10 questions and answer , in dict format
-    question_str()
+def question_str(level): #Gives in format "x + y" string
+
+    x = generate_integer(level)
+    y = generate_integer(level)
+
+    question = f"{str(x)} + {str(y)}" # "x + y" str format
+    answer  = eval(question) # Gets int value for this question
+
+    return question, answer # Note question is str, answer is int
+
+def generate_question(level): # generate 10 questions and answer , in dict format
+
+    question, answer = question_str(level) # Assigns returned value
+    return question, answer
+    # TODO have to make 10 question and answer in dict
 
 if __name__ == "__main__":
     main()
