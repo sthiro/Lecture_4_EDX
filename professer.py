@@ -66,8 +66,13 @@ def question_str(level): #Gives in format "x + y" string
 
 def generate_question(level): # generate 10 questions and answer , in dict format
 
-    question, answer = question_str(level) # Assigns returned value
-    return question, answer
+    question_dict = {}
+
+    for i in range(10):
+        question, answer = question_str(level) # Assigns returned value
+        question_dict[question] = answer
+    
+    return question_dict
     # TODO have to make 10 question and answer in dict
 
 if __name__ == "__main__":
