@@ -19,27 +19,36 @@
 # hearts is 3
 # heart reset for each question and decreases by one for each incorrect question
 
-
-
-
-
-
-
 import random
 
 def main():
-    get_level()
 
+    level = get_level()
+    
+    generate_question(level)
+
+    print(f"level {level}")
 
 def get_level():
-    level = "" #
-    while level.isdecimal() and int(level):
+
+    level = "" 
+    while not(level.isdecimal() and  0 < int(level) <= 3): #Runs if 
         level = input("Level: ")
+        
+    return int(level)
 
 
 def generate_integer(level):
-    ...
 
+    rand_val = random.randint(0, level) #generate between 0, level inclusively
+    return rand_val
+
+
+def question_str(): #Gives in format "x + y"
+ ...
+
+def generate_question(): # generate 10 questions and answer , in dict format
+    question_str()
 
 if __name__ == "__main__":
     main()
